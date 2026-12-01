@@ -59,8 +59,9 @@ USAGE (day defaults to today; add `--year 2025` / `-y 2025` for older events):
     cargo aoc test [day] [filter...]        Run the example tests (cargo test)
     cargo aoc run [day]                     Run on the real input, release mode, with timings
     cargo aoc bench [day] [filter...]       Benchmark parse / part 1 / part 2 (cargo bench)
-    cargo aoc submit <day> <part> [answer]  Submit an answer. Without an answer the day is run
-                                            and its `Part N:` output is used.
+    cargo aoc submit [day] [part] [answer]  Submit an answer. Without a part it picks the first
+                                            unsolved one; without an answer the day is run and
+                                            its `Part N:` output is used.
 
 Put your session cookie in .env as AOC_SESSION=... (see .env.example).
 AOC_YEAR=2025 in the environment or .env works like --year 2025."
@@ -138,7 +139,7 @@ fn cmd_new(args: &[String]) -> Result<(), String> {
     println!("Test:   cargo aoc test {day}{y}");
     println!("Run:    cargo aoc run {day}{y}");
     println!("Bench:  cargo aoc bench {day}{y}");
-    println!("Submit: cargo aoc submit {day} 1{y}");
+    println!("Submit: cargo aoc submit {day}{y}");
     Ok(())
 }
 
@@ -192,12 +193,20 @@ fn root() -> PathBuf {
 fn cmd_submit(args: &[String]) -> Result<(), String> {
     let year = year();
     let day = day_arg(args.first())?;
+    let session = session().ok_or("no AOC_SESSION set in .env")?;
     let part: u8 = match args.get(1).map(String::as_str) {
         Some("1") => 1,
         Some("2") => 2,
-        _ => return Err("usage: cargo aoc submit <day> <part 1|2> [answer]".into()),
+        Some(other) => return Err(format!("`{other}` is not a part (1 or 2)")),
+        None => match solved_parts(day, &session)? {
+            0 => 1,
+            1 => 2,
+            _ => {
+                println!("Day {day} ({year}) is already fully solved.");
+                return Ok(());
+            }
+        },
     };
-    let session = session().ok_or("no AOC_SESSION set in .env")?;
 
     let answer = match args.get(2) {
         Some(answer) => answer.clone(),
@@ -229,6 +238,12 @@ fn cmd_submit(args: &[String]) -> Result<(), String> {
     println!();
     println!("{message}");
     Ok(())
+}
+
+/// Each solved part shows "Your puzzle answer was" on the puzzle page.
+fn solved_parts(day: u8, session: &str) -> Result<usize, String> {
+    let page = http_get(&format!("https://adventofcode.com/{}/day/{day}", year()), Some(session))?;
+    Ok(page.matches("Your puzzle answer was").count())
 }
 
 fn run_solution(day: u8, part: u8) -> Result<String, String> {
