@@ -1,0 +1,27 @@
+[package]
+name = "aoc_2026"
+version = "0.1.0"
+edition = "2024"
+# Days live in src/bin/<year>/<day>/ and are registered below by `cargo aoc new`.
+# The CLI itself is a separate package in tools/aoc.
+autobins = false
+
+[lib]
+name = "utils"
+path = "src/lib.rs"
+
+[dependencies]
+itertools = "0.14"
+paste = "1"
+
+[profile.release]
+debug = true
+
+[profile.bench]
+lto = true
+
+# ---- days (appended by `cargo aoc new`) ----
+
+[[bin]]
+name = "01"
+path = "src/bin/2026/01/main.rs"

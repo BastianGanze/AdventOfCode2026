@@ -1,0 +1,16 @@
+# The `cargo aoc` CLI. Kept out of the main package so it still builds when
+# Cargo.toml lists a day whose folder was deleted (it then removes that entry).
+[package]
+name = "aoc-cli"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "aoc"
+path = "src/main.rs"
+
+[dependencies]
+dotenvy = "0.15"
+ureq = "3"
+
+[workspace]

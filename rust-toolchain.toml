@@ -1,0 +1,5 @@
+# Nightly is needed for `#[bench]` (test_and_bench! macro). Pinned so it can't break mid-event.
+[toolchain]
+channel = "nightly-2026-11-30"
+components = ["rustfmt", "clippy", "rust-src"]
+profile = "minimal"

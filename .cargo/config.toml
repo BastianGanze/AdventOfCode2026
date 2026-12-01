@@ -1,0 +1,11 @@
+[alias]
+# cargo aoc new|test|run|bench|submit ... (see `cargo aoc help`)
+aoc = "run --quiet --manifest-path tools/aoc/Cargo.toml --"
+
+[build]
+# Share one target dir between the solutions and tools/aoc.
+target-dir = "target"
+
+[env]
+# Show println! output in tests (same as `cargo test -- --nocapture`).
+RUST_TEST_NOCAPTURE = "1"

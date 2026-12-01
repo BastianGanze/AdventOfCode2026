@@ -1,0 +1,9 @@
+/target
+.env
+.idea/
+*.iml
+
+# Advent of Code asks not to publish puzzle inputs or text (examples).
+# Re-download with `cargo aoc new <day>`.
+src/bin/**/input.txt
+src/bin/**/example.txt

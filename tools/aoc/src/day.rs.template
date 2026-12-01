@@ -1,0 +1,37 @@
+// Advent of Code {{YEAR}} - Day {{DAY}}
+// https://adventofcode.com/{{YEAR}}/day/{{DAY_NUM}}
+#![cfg_attr(test, feature(test))]
+
+#[allow(unused_imports)]
+use utils::*;
+
+type Solution = u64;
+pub type ParseOutput = Vec<String>;
+const MAIN_INPUT: &str = include_str!("input.txt");
+
+pub fn parse(file: &str) -> ParseOutput {
+    file.lines().map(str::to_owned).collect()
+}
+
+fn part_1(_input: &ParseOutput) -> Solution {
+    0
+}
+
+fn part_2(_input: &ParseOutput) -> Solution {
+    0
+}
+
+fn main() {
+    run(MAIN_INPUT, parse, part_1, part_2);
+}
+
+test_and_bench! {
+    TEST_INPUT == include_str!("example.txt");
+    for tests: {
+        part_1: { TEST_INPUT => 0 },
+        part_2: { TEST_INPUT => 0 },
+    },
+    bench1 == 0,
+    bench2 == 0,
+    bench_parse: |v: ParseOutput| v.len() => {{INPUT_LINES}},
+}
